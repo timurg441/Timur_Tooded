@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../Timur_Tooded.Tests/Timur_Tooded.Tests.csproj" />
   <Project Path="Timur_Tooded.csproj" />
+  <Project Path="Timur_Tooded.Tests/Timur_Tooded.Tests.csproj" />
 </Solution>

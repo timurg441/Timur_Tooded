@@ -24,4 +24,10 @@
     <Folder Include="Images\" />
   </ItemGroup>
 
+	<ItemGroup>
+		<Compile Remove="Timur_Tooded.Tests\**" />
+		<EmbeddedResource Remove="Timur_Tooded.Tests\**" />
+		<None Remove="Timur_Tooded.Tests\**" />
+	</ItemGroup>
+
 </Project>
