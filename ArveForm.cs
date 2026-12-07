@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -342,35 +342,20 @@ public partial class ArveForm : Form
     // E-post
     private void btnSaadaEmail_Click(object? sender, EventArgs e)
     {
-        if (viimanePdf == null || !File.Exists(viimanePdf))
+        if (viimanePdf == null)
         {
             MessageBox.Show("Arvet ei leitud.");
             return;
         }
 
-        string saaja = txtEmail.Text.Trim();
-        if (!MailAddress.TryCreate(saaja, out _))
-        {
-            MessageBox.Show("Sisesta korrektne e-posti aadress.");
-            return;
-        }
-
-        const string saatja = "1ame.xyz07@gmail.com";
-        const string rakenduseParool = "";
-
         try
         {
-            // using vabastab manuse, muidu jääb PDF-fail lukku
-            using var kiri = new MailMessage(saatja, saaja, "Arve", "Arve on manuses.");
-            kiri.Attachments.Add(new Attachment(viimanePdf));
-
-            using var smtp = new SmtpClient("smtp.gmail.com", 587)
+            string? viga = new ArveTeenus(new GmailSaatja()).SaadaArve(txtEmail.Text, viimanePdf);
+            if (viga != null)
             {
-                Credentials = new NetworkCredential(saatja, rakenduseParool),
-                EnableSsl = true
-            };
-            smtp.Send(kiri);
-
+                MessageBox.Show(viga);
+                return;
+            }
             MessageBox.Show("Arve saadetud!");
             Close();   // tagasi poodi
         }

@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,7 +9,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
-using System.Globalization;
 
 namespace Timur_Tooded;
 
@@ -191,15 +190,13 @@ public partial class Form2 : Form
 
     private bool LoeVorm(Toode toode)
     {
-        if (string.IsNullOrWhiteSpace(txtNimetus.Text))
+        if (!ToodeValidaator.OnKorrektneNimi(txtNimetus.Text))
         { MessageBox.Show("Sisesta toote nimetus."); return false; }
 
-        if (!int.TryParse(txtKogus.Text, out int kogus) || kogus < 0)
+        if (!ToodeValidaator.LoeKogus(txtKogus.Text, out int kogus))
         { MessageBox.Show("Kogus peab olema täisarv (0 või rohkem)."); return false; }
 
-        if (!decimal.TryParse(txtHind.Text.Replace(',', '.'), NumberStyles.Number,
-                              CultureInfo.InvariantCulture, out decimal hind)
-            || hind < 0)
+        if (!ToodeValidaator.LoeHind(txtHind.Text, out decimal hind))
         { MessageBox.Show("Hind peab olema arv, nt 2,50."); return false; }
 
         if (comboKategooria.SelectedValue is not int kategooriaId)

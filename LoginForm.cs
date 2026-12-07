@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -83,12 +83,10 @@ public partial class LoginForm : Form
 
     private void btnLogin_Click(object? sender, EventArgs e)
     {
-        string email = txtEmail.Text.Trim().ToLower();
-
         using var db = new ToodedContext();
-        var kasutaja = db.Kasutajad.FirstOrDefault(k => k.Email == email);
+        var kasutaja = new KasutajaTeenus(db).LogiSisse(txtEmail.Text, txtParool.Text);
 
-        if (kasutaja == null || !PasswordHelper.Verify(txtParool.Text, kasutaja.ParoolHash))
+        if (kasutaja == null)
         {
             lblVeateade.Text = "Vale e-post või parool.";
             txtParool.Clear();

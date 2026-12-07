@@ -1,9 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 using Microsoft.EntityFrameworkCore;
 
 namespace Timur_Tooded;
@@ -14,8 +8,15 @@ public class ToodedContext : DbContext
     public DbSet<Kategooria> Kategooriatabel => Set<Kategooria>();
     public DbSet<Kasutaja> Kasutajad => Set<Kasutaja>();
 
+    public ToodedContext() { }
+
+    // Testid annavad siia oma andmebaasi seadistuse
+    public ToodedContext(DbContextOptions<ToodedContext> options) : base(options) { }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
+        if (optionsBuilder.IsConfigured) return;   // test on andmebaasi juba määranud
+
         optionsBuilder.UseSqlite($"Data Source={Path.Combine(Kaustad.Juur, "tooded.db")}");
     }
 
